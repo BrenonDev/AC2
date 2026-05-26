@@ -1,0 +1,76 @@
+:host {
+  display: block;
+  min-height: calc(100vh - 72px);
+}
+
+.content-card {
+  overflow: hidden;
+}
+
+.ra-badge,
+.discipline-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.ra-badge {
+  min-width: 42px;
+  justify-content: center;
+  padding: 6px 10px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary-dark);
+}
+
+.discipline-pill {
+  padding: 6px 10px;
+  background: #fff5e8;
+  color: var(--app-accent);
+  font-size: 0.84rem;
+}
+
+.student-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 260px;
+}
+
+.student-avatar {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #18333d;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+}
+
+.student-info strong {
+  display: block;
+  color: var(--app-text);
+}
+
+.student-info small {
+  display: block;
+  color: var(--app-muted);
+  margin-top: 2px;
+}
+
+.action-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .action-group {
+    justify-content: flex-start;
+  }
+}

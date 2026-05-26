@@ -1,0 +1,102 @@
+<section class="page-wrapper">
+  <div class="container">
+    <div class="top-actions">
+      <a routerLink="/alunos" class="btn btn-light">
+        Voltar para alunos
+      </a>
+
+      <a
+        *ngIf="aluno"
+        [routerLink]="['/alunos', aluno.ra, 'editar']"
+        class="btn btn-primary"
+      >
+        Editar aluno
+      </a>
+    </div>
+
+    <div *ngIf="erro" class="alert alert-danger app-alert" role="alert">
+      <strong>Erro ao buscar aluno.</strong>
+      <span>{{ erro }}</span>
+    </div>
+
+    <div *ngIf="carregando" class="loading-card">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p>Carregando dados do aluno...</p>
+    </div>
+
+    <article *ngIf="!carregando && !erro && aluno" class="details-layout">
+      <section class="profile-card">
+        <span class="eyebrow">GET /alunos/{{ aluno.ra }}</span>
+
+        <div class="profile-avatar">
+          {{ aluno.nome ? aluno.nome.charAt(0).toUpperCase() : 'A' }}
+        </div>
+
+        <h1>{{ aluno.nome }}</h1>
+        <p>Informações acadêmicas do aluno selecionado.</p>
+
+        <div class="profile-meta">
+          <div>
+            <span>RA</span>
+            <strong>{{ aluno.ra }}</strong>
+          </div>
+
+          <div>
+            <span>Disciplinas</span>
+            <strong>{{ aluno.disciplinas.length || 0 }}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-card">
+        <div class="section-title">
+          <div>
+            <span>Resumo</span>
+            <h2>Disciplinas vinculadas</h2>
+          </div>
+
+          <a
+            [routerLink]="['/alunos', aluno.ra, 'disciplinas']"
+            class="btn btn-outline-primary btn-sm"
+          >
+            Ver todas
+          </a>
+        </div>
+
+        <div
+          *ngIf="!aluno.disciplinas || aluno.disciplinas.length === 0"
+          class="empty-disciplines"
+        >
+          <h3>Nenhuma disciplina vinculada</h3>
+          <p>Este aluno ainda não possui disciplinas cadastradas.</p>
+        </div>
+
+        <div
+          *ngIf="aluno.disciplinas && aluno.disciplinas.length > 0"
+          class="discipline-list"
+        >
+          <div
+            class="discipline-item"
+            *ngFor="let disciplina of aluno.disciplinas | slice: 0:4"
+          >
+            <div class="discipline-code">
+              {{ disciplina.codigo }}
+            </div>
+
+            <div class="discipline-content">
+              <strong>{{ disciplina.nome }}</strong>
+              <span>{{ disciplina.professor }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          *ngIf="aluno.disciplinas && aluno.disciplinas.length > 4"
+          class="more-info"
+        >
+          Existem mais disciplinas cadastradas para este aluno.
+        </div>
+      </section>
+    </article>
+  </div>
+</section>

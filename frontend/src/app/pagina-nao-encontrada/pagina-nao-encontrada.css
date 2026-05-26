@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  min-height: calc(100vh - 72px);
+}
+
+.not-found-wrapper {
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+}
+
+.not-found-card {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 40px 28px;
+}
+
+.not-found-card p {
+  max-width: 480px;
+  margin: 0 auto 20px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 576px) {
+  .actions .btn {
+    width: 100%;
+  }
+}

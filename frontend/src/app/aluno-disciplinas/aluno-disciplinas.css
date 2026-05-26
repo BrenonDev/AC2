@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  min-height: calc(100vh - 72px);
+}
+
+.content-card {
+  overflow: hidden;
+}
+
+.page-header strong {
+  color: var(--app-text);
+}
+
+.code-badge {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary-dark);
+  font-weight: 850;
+  font-size: 0.84rem;
+}
+
+.discipline-name {
+  color: var(--app-text);
+}
+
+.teacher-name {
+  color: var(--app-muted);
+  font-weight: 650;
+}

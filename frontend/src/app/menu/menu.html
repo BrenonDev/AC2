@@ -1,0 +1,21 @@
+<nav class="app-navbar">
+  <div class="container nav-container">
+    <a class="brand" routerLink="/alunos" aria-label="Ir para a página inicial">
+      <span class="brand-icon">EA</span>
+      <div class="brand-text">
+        <strong>Escola API</strong>
+        <small>Gestão de alunos</small>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a
+        routerLink="/alunos"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Alunos
+      </a>
+    </div>
+  </div>
+</nav>

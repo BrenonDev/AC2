@@ -1,0 +1,197 @@
+<section class="page-wrapper">
+  <div class="container">
+    <div class="top-actions">
+      <a routerLink="/alunos" class="btn btn-light">
+        Voltar para alunos
+      </a>
+
+      <a
+        *ngIf="aluno.ra"
+        [routerLink]="['/alunos', aluno.ra]"
+        class="btn btn-outline-primary"
+      >
+        Ver detalhes
+      </a>
+    </div>
+
+    <header class="page-header">
+      <span class="eyebrow">PUT /alunos/{{ aluno.ra || ':ra' }}</span>
+      <h1>Editar aluno</h1>
+      <p>
+        Atualize os dados básicos do aluno e mantenha a lista de disciplinas
+        vinculadas organizada.
+      </p>
+    </header>
+
+    <div *ngIf="sucesso" class="alert alert-success app-alert" role="alert">
+      <strong>Alterações salvas com sucesso.</strong>
+      <span>{{ sucesso }}</span>
+    </div>
+
+    <div *ngIf="erro" class="alert alert-danger app-alert" role="alert">
+      <strong>Não foi possível salvar as alterações.</strong>
+      <span>{{ erro }}</span>
+    </div>
+
+    <form
+      #formAluno="ngForm"
+      class="edit-card"
+      (ngSubmit)="salvarAluno()"
+      autocomplete="off"
+    >
+      <section class="form-section">
+        <div class="section-heading">
+          <span>Dados do aluno</span>
+          <h2>Informações principais</h2>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label for="ra" class="form-label">RA</label>
+            <input
+              id="ra"
+              name="ra"
+              type="text"
+              class="form-control"
+              [(ngModel)]="aluno.ra"
+              disabled
+            />
+            <small class="helper-text">
+              O RA identifica o aluno e não deve ser alterado.
+            </small>
+          </div>
+
+          <div class="col-md-8">
+            <label for="nome" class="form-label">Nome do aluno</label>
+            <input
+              id="nome"
+              name="nome"
+              type="text"
+              class="form-control"
+              placeholder="Digite o nome completo"
+              [(ngModel)]="aluno.nome"
+              required
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading disciplines-heading">
+          <div>
+            <span>Disciplinas</span>
+            <h2>Lista de disciplinas</h2>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-outline-primary btn-sm"
+            (click)="adicionarDisciplina()"
+          >
+            Adicionar disciplina
+          </button>
+        </div>
+
+        <div
+          *ngIf="!aluno.disciplinas || aluno.disciplinas.length === 0"
+          class="empty-disciplines"
+        >
+          <h3>Nenhuma disciplina adicionada</h3>
+          <p>
+            Clique em “Adicionar disciplina” para vincular uma disciplina ao
+            aluno.
+          </p>
+        </div>
+
+        <div
+          *ngIf="aluno.disciplinas && aluno.disciplinas.length > 0"
+          class="discipline-editor"
+        >
+          <div
+            class="discipline-form"
+            *ngFor="let disciplina of aluno.disciplinas; let i = index"
+          >
+            <div class="discipline-top">
+              <strong>Disciplina {{ i + 1 }}</strong>
+
+              <button
+                type="button"
+                class="btn btn-light btn-sm remove-button"
+                (click)="removerDisciplina(i)"
+              >
+                Remover
+              </button>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-3">
+                <label class="form-label" [for]="'codigo-' + i">
+                  Código
+                </label>
+                <input
+                  [id]="'codigo-' + i"
+                  name="codigo-{{ i }}"
+                  type="text"
+                  class="form-control"
+                  placeholder="Ex.: MAT101"
+                  [(ngModel)]="disciplina.codigo"
+                  required
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label" [for]="'disciplina-' + i">
+                  Nome da disciplina
+                </label>
+                <input
+                  [id]="'disciplina-' + i"
+                  name="disciplina-{{ i }}"
+                  type="text"
+                  class="form-control"
+                  placeholder="Ex.: Matemática"
+                  [(ngModel)]="disciplina.nome"
+                  required
+                />
+              </div>
+
+              <div class="col-md-5">
+                <label class="form-label" [for]="'professor-' + i">
+                  Professor responsável
+                </label>
+                <input
+                  [id]="'professor-' + i"
+                  name="professor-{{ i }}"
+                  type="text"
+                  class="form-control"
+                  placeholder="Ex.: Prof. Carlos"
+                  [(ngModel)]="disciplina.professor"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="form-footer">
+        <a routerLink="/alunos" class="btn btn-outline-secondary">
+          Cancelar
+        </a>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="formAluno.invalid || salvando"
+        >
+          <span
+            *ngIf="salvando"
+            class="spinner-border spinner-border-sm me-2"
+            role="status"
+          ></span>
+
+          {{ salvando ? 'Salvando...' : 'Salvar alterações' }}
+        </button>
+      </footer>
+    </form>
+  </div>
+</section>

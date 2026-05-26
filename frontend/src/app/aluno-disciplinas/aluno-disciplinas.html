@@ -1,0 +1,97 @@
+<section class="page-wrapper">
+  <div class="container">
+    <div class="top-actions">
+      <a routerLink="/alunos" class="btn btn-light">
+        Voltar para alunos
+      </a>
+
+      <a
+        *ngIf="aluno"
+        [routerLink]="['/alunos', aluno.ra]"
+        class="btn btn-outline-primary"
+      >
+        Ver detalhes do aluno
+      </a>
+    </div>
+
+    <header class="page-header">
+      <div>
+        <span class="eyebrow">
+          GET /alunos/{{ aluno?.ra || ':ra' }}/disciplinas
+        </span>
+
+        <h1>Disciplinas do aluno</h1>
+
+        <p *ngIf="aluno">
+          Lista de disciplinas vinculadas ao aluno
+          <strong>{{ aluno.nome }}</strong>.
+        </p>
+
+        <p *ngIf="!aluno">
+          Consulte as disciplinas vinculadas ao aluno selecionado.
+        </p>
+      </div>
+
+      <div class="counter-card">
+        <span>Total</span>
+        <strong>{{ disciplinas.length || 0 }}</strong>
+      </div>
+    </header>
+
+    <div *ngIf="erro" class="alert alert-danger app-alert" role="alert">
+      <strong>Erro ao carregar disciplinas.</strong>
+      <span>{{ erro }}</span>
+    </div>
+
+    <div *ngIf="carregando" class="loading-card">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p>Carregando disciplinas...</p>
+    </div>
+
+    <div
+      *ngIf="!carregando && !erro && disciplinas.length === 0"
+      class="empty-state"
+    >
+      <div class="empty-icon">D</div>
+      <h2>Nenhuma disciplina encontrada</h2>
+      <p>Este aluno ainda não possui disciplinas vinculadas.</p>
+    </div>
+
+    <div
+      *ngIf="!carregando && !erro && disciplinas.length > 0"
+      class="content-card"
+    >
+      <div class="table-responsive">
+        <table class="table align-middle app-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Disciplina</th>
+              <th>Professor responsável</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let disciplina of disciplinas">
+              <td>
+                <span class="code-badge">{{ disciplina.codigo }}</span>
+              </td>
+
+              <td>
+                <strong class="discipline-name">
+                  {{ disciplina.nome }}
+                </strong>
+              </td>
+
+              <td>
+                <span class="teacher-name">
+                  {{ disciplina.professor }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
