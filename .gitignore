@@ -1,15 +1,51 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
 out-tsc/
+tmp/
+bazel-out/
+coverage/
+typings/
+
+# Angular cache
 .angular/
 
+# Environment files
 .env
 .env.*
 !.env.example
 
+# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+testem.log
+libpeerconnection.log
 
+# IDEs and editors
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.history/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Miscellaneous
+.sass-cache/
+connect.lock
+__screenshots__/
+
+# System files
 .DS_Store
 Thumbs.db
